@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'">
+<meta name="viewport" content="width=device-width">
+<title>Meguri</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<main id="gate" hidden>
+  <form id="gate-form">
+    <h1 id="gate-title"></h1>
+    <p id="gate-lead"></p>
+    <label>パスワード <input type="password" id="gate-pass" required></label>
+    <label id="gate-again-row">もう一度 <input type="password" id="gate-again"></label>
+    <label class="check" id="gate-remember-row"><input type="checkbox" id="gate-remember"> このPCでは次から自動で開く</label>
+    <p class="error" id="gate-error" role="alert"></p>
+    <button class="primary" id="gate-submit"></button>
+    <p class="folder">保存先 <span id="gate-dir"></span> <button type="button" class="link" id="gate-folder">変える</button></p>
+  </form>
+</main>
+
+<div id="book" hidden>
+  <nav id="side" aria-label="ページをめくる">
+    <div class="month">
+      <button id="month-prev" aria-label="前の月">‹</button>
+      <h2 id="month-name"></h2>
+      <button id="month-next" aria-label="次の月">›</button>
+    </div>
+    <div id="days"></div>
+    <button id="go-today">今日のページ</button>
+    <label class="search"><span>検索</span><input type="search" id="search" placeholder="ことばを探す"></label>
+    <div class="foot">
+      <button class="link" id="open-settings">設定</button>
+      <button class="link" id="do-lock">鍵をかける</button>
+    </div>
+  </nav>
+
+  <main id="page">
+    <header>
+      <h1 id="page-date"></h1>
+      <div class="turn">
+        <button id="day-prev" aria-label="前の日">‹</button>
+        <button id="day-next" aria-label="次の日">›</button>
+      </div>
+      <p id="status" role="status"></p>
+    </header>
+    <p id="notice" role="alert" hidden></p>
+    <div id="years"></div>
+    <p id="add-year">
+      <label>過去の年に書き足す <select id="year-select"></select></label>
+    </p>
+  </main>
+
+  <main id="results" hidden>
+    <header><h1 id="results-title"></h1><button class="link" id="results-close">ページに戻る</button></header>
+    <ol id="results-list"></ol>
+  </main>
+</div>
+
+<dialog id="settings" aria-labelledby="settings-title">
+  <h2 id="settings-title">設定</h2>
+  <section>
+    <h3>文字</h3>
+    <label>書体
+      <select id="look-font"><option value="mincho">明朝</option><option value="gothic">ゴシック</option></select>
+    </label>
+    <label>大きさ
+      <select id="look-size"><option value="15">小</option><option value="17">中</option><option value="20">大</option></select>
+    </label>
+  </section>
+  <section>
+    <h3>鍵</h3>
+    <label class="check"><input type="checkbox" id="set-remember"> このPCでは次から自動で開く</label>
+    <p class="hint" id="remember-hint" hidden>このPCには鍵を安全にしまう仕組み（キーリング）がないため使えません。</p>
+    <form id="password-form">
+      <label>新しいパスワード <input type="password" id="new-pass" required></label>
+      <label>もう一度 <input type="password" id="new-pass-again" required></label>
+      <button>パスワードを変える</button>
+    </form>
+  </section>
+  <section>
+    <h3>保存先</h3>
+    <p class="path" id="set-dir"></p>
+    <p class="actions"><button id="open-folder">フォルダを開く</button> <button id="move-folder">保存先を変える</button></p>
+    <p class="hint">バックアップは、このフォルダを丸ごとコピーしてください。</p>
+  </section>
+  <section>
+    <h3>書き出しと取り込み</h3>
+    <p class="actions"><button id="do-export">テキストに書き出す</button> <button id="do-import">テキストから取り込む</button></p>
+    <p class="hint">書き出したファイルは暗号化されません。取り込むファイルは「# 2025-12-28」の行に続けて本文を書いてください。</p>
+  </section>
+  <p id="settings-message" role="status"></p>
+  <form method="dialog"><span id="version"></span><button class="primary">閉じる</button></form>
+</dialog>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,118 @@
+/* 万年筆のインクのように、年がたつほど青から褐色へ変わる。--ink-0 が今年。 */
+:root {
+  color-scheme: light dark;
+  --paper: light-dark(#fafbfa, #1d2327);
+  --desk: light-dark(#dfe6e4, #161b1e);
+  --rule: light-dark(#c3cfcd, #3a454a);
+  --text: light-dark(#263034, #d5dcdd);
+  --quiet: light-dark(#5b686c, #98a5a9);
+  --ribbon: light-dark(#8e2347, #e58aa6);
+  --on-ribbon: light-dark(#fff, #2a0f18);
+  --ink-0: light-dark(#1b41a8, #a5bfff);
+  --ink-1: light-dark(#263c6e, #b3c2e2);
+  --ink-2: light-dark(#30394a, #c1c8d2);
+  --ink-3: light-dark(#483f3b, #cfc4ba);
+  --ink-4: light-dark(#5f4a38, #d3b795);
+  --mincho: "Hiragino Mincho ProN", "Yu Mincho", YuMincho, "Noto Serif CJK JP", "Noto Serif JP", "IPAexMincho", serif;
+  --gothic: "Hiragino Sans", "Yu Gothic UI", "Noto Sans CJK JP", "Noto Sans JP", system-ui, sans-serif;
+  --body: var(--mincho);
+  --size: 17px;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { height: 100%; }
+body { margin: 0; background: var(--paper); color: var(--text); font: 14px/1.6 var(--gothic); }
+h1, h2, h3, p { margin: 0; }
+button, input, select { font: inherit; color: inherit; }
+button, select, input:not([type=checkbox]) { border: 1px solid var(--rule); border-radius: 3px; background: var(--paper); padding: 5px 12px; }
+button { cursor: pointer; }
+button:hover { border-color: var(--quiet); }
+button.primary { background: var(--ribbon); border-color: var(--ribbon); color: var(--on-ribbon); padding: 7px 20px; }
+button.link { border: 0; background: none; padding: 2px 0; color: var(--quiet); text-decoration: underline; text-underline-offset: 3px; }
+button.link:hover { color: var(--text); }
+:focus-visible { outline: 2px solid var(--ribbon); outline-offset: 2px; }
+.error { color: var(--ribbon); }
+.check { display: flex; gap: 8px; align-items: center; }
+
+/* 入口 */
+#gate { min-height: 100%; display: grid; place-items: center; background: var(--desk); padding: 32px; }
+#gate form { width: 400px; background: var(--paper); padding: 40px 44px 28px; border-left: 10px solid var(--ribbon); display: grid; gap: 16px; }
+#gate h1 { font: 500 26px/1.4 var(--mincho); }
+#gate label:not(.check) { display: grid; gap: 4px; }
+#gate .error:empty { display: none; }
+#gate .folder { font-size: 12px; color: var(--quiet); overflow-wrap: anywhere; border-top: 1px solid var(--rule); padding-top: 14px; margin-top: 8px; }
+
+/* 本 */
+#book { height: 100%; display: grid; grid-template-columns: 252px 1fr; }
+#side { background: var(--desk); padding: 28px 20px 18px; display: flex; flex-direction: column; gap: 18px; overflow-y: auto; }
+#side button:not(.link) { background: none; }
+.month { display: flex; align-items: center; justify-content: space-between; }
+.month h2 { font: 500 20px/1 var(--mincho); }
+#side .month button, .turn button { border-color: transparent; font-size: 20px; line-height: 1; padding: 4px 12px 7px; }
+.month button:hover, .turn button:hover { border-color: var(--rule); }
+#days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; }
+#days button { border: 1px solid transparent; padding: 5px 0 6px; line-height: 1.2; font-variant-numeric: tabular-nums; display: grid; gap: 4px; justify-items: center; }
+#days button:hover { border-color: var(--quiet); }
+#days button.today { color: var(--ribbon); font-weight: 700; }
+#days button[aria-current] { background: var(--paper); border-color: var(--rule); }
+/* 左から今年・去年・…4年前以前。書いた年だけ線が引かれる。 */
+.marks { display: grid; grid-template: 4px / repeat(5, 3px); gap: 1px; height: 4px; }
+.marks i { background: var(--ink); grid-row: 1; }
+#side .search { display: grid; gap: 4px; }
+#side .search input { width: 100%; }
+#side .search span { color: var(--quiet); font-size: 12px; }
+#side .foot { margin-top: auto; display: flex; justify-content: space-between; }
+
+#page, #results { overflow-y: auto; padding: 24px clamp(24px, 5vw, 48px) 64px; scrollbar-gutter: stable; }
+#page > *, #results > * { max-width: 760px; }
+#page header, #results header { display: flex; align-items: center; gap: 12px; padding-bottom: 18px; }
+#page header h1 { font: 500 34px/1.3 var(--mincho); font-variant-numeric: tabular-nums; min-width: 6em; white-space: nowrap; }
+.turn { white-space: nowrap; }
+#results header { justify-content: space-between; }
+#results h1 { font: 500 22px/1.4 var(--mincho); }
+#status { margin-left: auto; color: var(--quiet); font-size: 12px; }
+#status.bad { color: var(--ribbon); font-weight: 700; }
+#notice { border: 1px solid var(--ribbon); padding: 10px 14px; margin-bottom: 18px; }
+
+.ink0 { --ink: var(--ink-0); } .ink1 { --ink: var(--ink-1); } .ink2 { --ink: var(--ink-2); }
+.ink3 { --ink: var(--ink-3); } .ink4 { --ink: var(--ink-4); }
+.year { display: grid; grid-template-columns: 104px 1fr; border-top: 1px solid var(--rule); padding: 18px 0 22px; }
+.year .when { color: var(--ink); }
+.year .when strong { display: block; font: 500 17px/1.6 var(--mincho); }
+.year .when span { font-size: 12px; display: block; font-variant-numeric: tabular-nums; }
+.year .edit { margin-top: 6px; opacity: 0; font-size: 12px; }
+.year:hover .edit, .year .edit:focus-visible { opacity: 1; }
+.year .text, .year textarea { font: 400 var(--size)/1.9 var(--body); color: var(--ink); white-space: pre-wrap; overflow-wrap: anywhere; margin: 0; }
+.year textarea { display: block; width: 100%; padding: 0; border: 0; background: none; resize: none; overflow: hidden; caret-color: var(--ribbon); }
+.year textarea:focus { outline: none; }
+.year textarea::placeholder { color: var(--quiet); opacity: 1; }
+.year.now textarea { min-height: calc(var(--size) * 1.9 * 5); }
+.year:focus-within { border-top-color: var(--ribbon); }
+.year .none { color: var(--quiet); line-height: 1.8; }
+.near { display: block; width: 100%; text-align: left; border: 0; padding: 0; background: none; color: var(--quiet); }
+.near span { display: block; font: 400 calc(var(--size) - 2px)/1.8 var(--body); color: var(--ink); }
+.near:hover b { text-decoration: underline; text-underline-offset: 3px; }
+.near b { font-weight: 500; }
+.first { border-top: 1px solid var(--rule); padding: 18px 0 22px 104px; color: var(--quiet); }
+#add-year { border-top: 1px solid var(--rule); padding-top: 14px; color: var(--quiet); font-size: 13px; }
+
+#results-list { list-style: none; margin: 0; padding: 0; }
+#results-list button { display: grid; grid-template-columns: 170px 1fr; width: 100%; text-align: left; border: 0; border-top: 1px solid var(--rule); border-radius: 0; padding: 14px 0; background: none; }
+#results-list button > span:first-child { font-variant-numeric: tabular-nums; }
+#results-list button > span:last-child { font: 400 calc(var(--size) - 1px)/1.8 var(--body); color: var(--ink); }
+#results-list button:hover > span:first-child { text-decoration: underline; text-underline-offset: 3px; }
+mark { background: light-dark(#f3d3dd, #6b2c42); color: inherit; }
+
+/* 設定 */
+dialog { width: 520px; max-height: 88vh; border: 0; border-left: 10px solid var(--ribbon); padding: 28px 36px; background: var(--paper); color: var(--text); }
+dialog::backdrop { background: rgb(20 30 34 / .45); }
+dialog h2 { font: 500 22px/1.4 var(--mincho); margin-bottom: 8px; }
+dialog section { border-top: 1px solid var(--rule); padding: 14px 0 18px; display: grid; gap: 10px; }
+dialog h3 { font-size: 14px; font-weight: 700; }
+dialog label:not(.check) { display: grid; grid-template-columns: 140px 1fr; align-items: center; }
+#password-form { display: grid; gap: 8px; }
+#password-form button { justify-self: end; }
+.hint { color: var(--quiet); font-size: 12px; }
+.path { overflow-wrap: anywhere; user-select: text; }
+#settings-message { min-height: 1.6em; color: var(--ribbon); }
+dialog form[method] { display: flex; justify-content: space-between; align-items: center; color: var(--quiet); font-size: 12px; }
